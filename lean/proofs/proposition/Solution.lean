@@ -2,8 +2,6 @@ import Target
 
 open scoped BigOperators
 
-namespace AtanassovProduct
-
 -- Atanassov, "Note on ϕ, ψ and σ-functions. Part 6" (2013), pp. 23–24.
 private def bound (x : ℝ) : ℝ := x ^ 3 + x ^ 2 - x - 1
 
@@ -135,7 +133,7 @@ private theorem factorProducts_eq {n : ℕ} (hn : n ≠ 0) :
     ArithmeticFunction.sigma_eq_prod_primeFactors_sum_range_factorization_pow_mul hn]
   simp only [mul_one, Nat.cast_prod, ← Finset.prod_mul_distrib, powerProduct]
 
-theorem _root_.wishpool_solution : wishpool_target_prop := by
+theorem wishpool_solution : wishpool_target_prop := by
   intro n hn
   change (n.totient : ℝ) *
       (↑(n.primeFactors.prod (fun p => p ^ (n.factorization p - 1) * (p + 1))) : ℝ) *
@@ -160,5 +158,3 @@ theorem _root_.wishpool_solution : wishpool_target_prop := by
       Finset.sum_range_zero, zero_add, pow_one]
     push_cast [Nat.cast_sub hn₁]
     ring
-
-end AtanassovProduct
