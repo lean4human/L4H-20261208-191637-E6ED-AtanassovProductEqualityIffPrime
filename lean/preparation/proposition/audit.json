@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=2, both sides are 9. At n=3 both sides are 32.",
+      "clause": "prime",
+      "conclusion": "The polynomial identity turns the product into precisely the real-valued right side of the equality.",
+      "definitions": "For prime n the three factors simplify to n−1, n+1 and n+1.",
+      "dependencies": "Only the elementary prime evaluations and expansion of (n−1)(n+1)² are used.",
+      "hypotheses": "The only additional assumption in this direction is n.Prime.",
+      "nonvacuity": "Every prime provides an instance of this direction, in particular the least prime 2.",
+      "quantifiers": "For every prime n in the quantified natural domain, primality implies n≥2.",
+      "scope_and_credit": "Page 23 computes prime equality explicitly in the opening paragraph of the proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the consecutive primes 3 and 2 the gap is 288−245=43. For both odd primes the larger exceeds the smaller by at least 2.",
+      "clause": "semiprime",
+      "conclusion": "A strict positive gap excludes equality at pq, as required by the forward implication.",
+      "definitions": "Multiplicativity on coprime factors gives the exact product F(p)F(q), where F(t)=(t−1)(t+1)².",
+      "dependencies": "Each of the three functions splits across distinct primes. The lone exception to the printed prime-gap step is checked numerically.",
+      "hypotheses": "The target needs only n≥2. The proof branch assumes precisely two distinct prime factors.",
+      "nonvacuity": "Distinct primes 2 and 3 realize the exceptional case and 3 and 5 realize the ordinary odd case.",
+      "quantifiers": "The case ranges over distinct primes p and q with n=pq. Ordering them suffices by symmetry.",
+      "scope_and_credit": "Atanassov treats this case on page 23. The publication explicitly credits the additional check at n=6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest prime p=2, P(4)=84 and F(4)=75, a gap of 9.",
+      "clause": "square",
+      "conclusion": "The positive gap excludes equality at squares of primes. Algebra gives the gap p⁴(p−1)−p³+1.",
+      "definitions": "The paper gives φ=p(p−1), ψ=p(p+1), σ=p²+p+1 at the square of p.",
+      "dependencies": "Multiplying the explicit prime-power factors and expanding the cubic lower bound at p² verifies the subtraction.",
+      "hypotheses": "A prime p is at least 2, so its square is in the domain and is composite.",
+      "nonvacuity": "The case includes all prime squares and contains the concrete input 4.",
+      "quantifiers": "For every prime p let n=p². This exhausts the repeated-prime branch when Ω(n)=2.",
+      "scope_and_credit": "Page 23 proves the prime-square strict inequality in the second base case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=4,p=2 the repeated branch gives F(4)·8−F(8)=33>0. The new-prime branch includes n=4,p=3.",
+      "clause": "composite-induction",
+      "conclusion": "Both induction branches show P(np)>F(np), excluding equality on all remaining composite inputs.",
+      "definitions": "For a fresh prime P(np)=F(p)P(n). For a dividing prime the first two factors scale by p and σ(np)>pσ(n).",
+      "dependencies": "Use addition of one to Ω and the divisor-sum product. The polynomial differences F(n)F(p)−F(np) and p³F(n)−F(np) have positive constant and nonnegative finite differences at (2,2) and (4,2) respectively.",
+      "hypotheses": "Separate the mutually exclusive cases p∣n and p∤n. The preceding induction hypothesis gives P(n)≥F(n).",
+      "nonvacuity": "Integers 8 and 12 exhibit the repeat and fresh-prime steps starting at n=4.",
+      "quantifiers": "Every integer with at least three prime factors counted with multiplicity is np for prime p and composite n≥4.",
+      "scope_and_credit": "The bottom of page 23 and all of page 24 give the new-prime and dividing-prime induction branches.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4135195b18fee44792ae5d5b694981270ae748ba98cc9a7fb9d117877c41cc3b",
+  "repository": "lean4human/L4H-20261208-191637-E6ED-AtanassovProductEqualityIffPrime",
+  "reviewer_operation": "site-review-w0SnN3YE7FaRo344Qd9px9WrJm1JEESyujgFs5_zXCw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The PDF has a single displayed theorem with the weak inequality. Its proof computes equality for prime inputs, distinguishes the two Ω=2 cases, then separates a new from an existing prime factor. These exhaust every natural input n≥2 and justify both implications of the equality criterion, including the separately checked input 6. The Lean file uses the same three functions and real subtraction under a universal natural quantifier.",
+  "source_digest": "ef0353c774293b4ec84824164a7d3bced3be09831143a00cd33b4ed614c6fb4b",
+  "target_id": "proposition"
+}
