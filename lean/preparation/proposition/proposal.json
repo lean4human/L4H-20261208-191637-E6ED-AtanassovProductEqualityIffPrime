@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let the natural number n be a prime.",
+      "id": "prime",
+      "lean_fragment": "↔ n.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the first case, n = pq for two distinct primes p and q.",
+      "id": "semiprime",
+      "lean_fragment": "(a * b * c = N ^ 3 + N ^ 2 - N - 1) ↔ n.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the second case, n = p² for a prime number p.",
+      "id": "square",
+      "lean_fragment": "(a * b * c = N ^ 3 + N ^ 2 - N - 1) ↔ n.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "11p³ − 16p² + 4p + 1 > 0",
+      "id": "composite-induction",
+      "lean_fragment": "(a * b * c = N ^ 3 + N ^ 2 - N - 1) ↔ n.Prime",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2e9bd2c0ec2817066bb7decd281fbbbdf08a3461",
+  "reading": {
+    "en": {
+      "contribution": "Formalize the equivalence for every n ≥ 2 and handle the semiprime 6 in the proof.",
+      "credit": "The prime equality and the strict composite branches occur in the proof of Atanassov’s Theorem (1), pp. 23–24. The iff formulation collects these cases. The consecutive primes 2 and 3 are checked directly.",
+      "motivation": "Determines exactly which inputs attain the known lower bound.",
+      "statement": "For every natural number n ≥ 2, the product of Euler’s totient ϕ(n), Dedekind’s ψ(n), and the positive-divisor sum σ(n) equals n³+n²−n−1 if and only if n is prime.",
+      "title": "Equality in Atanassov’s totient–psi–divisor-sum product bound"
+    },
+    "zh": {
+      "contribution": "对所有 n ≥ 2 形式化等号的充要条件，并核实半素数 6。",
+      "credit": "Atanassov 在第 23–24 页定理 (1) 的证明中分别计算素数取等及合数严格的情形。这里将各分支合为等号判据，并直接补验相邻素数 2 和 3 的情形。",
+      "motivation": "刻画达到已知乘积下界的所有自然数。",
+      "statement": "对每个自然数 n ≥ 2，欧拉函数 ϕ(n)、戴德金函数 ψ(n) 和正因数和 σ(n) 的乘积等于 n³+n²−n−1，当且仅当 n 是素数。",
+      "title": "Atanassov 三个算术函数乘积下界的等号条件"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-191637-E6ED-AtanassovProductEqualityIffPrime",
+  "review_scope": {
+    "boundary_cases": "n=2 gives 1·3·3=9. For n=4 the product is 2·6·7=84>75. In the distinct-prime paragraph the printed step p≥q+2 misses p=3,q=2; for n=6 one obtains 2·12·12=288>245.",
+    "correspondence": {
+      "conclusion": "Equality holds exactly on primes.",
+      "correspondence": "The reverse implication of ↔ is the prime computation. For the forward implication, a composite either has two prime factors counted with multiplicity (the two base cases), or is np for a composite n and a prime p. The two induction branches finish with positive differences. The printed gap assumption for 3 and 2 is supplied by the direct n=6 computation.",
+      "definitions": "a is Nat.totient n, b is the product p^(v_p(n)−1)(p+1) over distinct prime factors, and c is ArithmeticFunction.sigma 1 n. The casts to ℝ preserve these integers and make subtraction ordinary integer-valued real subtraction.",
+      "hypotheses": "For every natural n ≥ 2. There are no auxiliary number-theoretic assumptions.",
+      "reviewer": "site-review-w0SnN3YE7FaRo344Qd9px9WrJm1JEESyujgFs5_zXCw",
+      "scope": "This equivalence summarizes the proof on pp. 23–24. The displayed theorem in the source states the existing non-strict lower bound.",
+      "source_statement": "For every natural number n ≥ 2, the product of Euler’s totient ϕ(n), Dedekind’s ψ(n), and the positive-divisor sum σ(n) equals n³+n²−n−1 if and only if n is prime."
+    },
+    "dependencies": "a is Nat.totient n, b is the product p^(v_p(n)−1)(p+1) over distinct prime factors, and c is ArithmeticFunction.sigma 1 n. The casts to ℝ preserve these integers and make subtraction ordinary integer-valued real subtraction.",
+    "domains": "For every natural n ≥ 2. There are no auxiliary number-theoretic assumptions.",
+    "nonvacuity": "Primes 2 and 3 realize equality. Composite 4 is a prime square and 6 is a product of distinct primes, and both are strict.",
+    "preparer": "site-publication-2e9bd2c0ec2817066bb7decd281fbbbdf08a3461",
+    "reviewer": "site-review-w0SnN3YE7FaRo344Qd9px9WrJm1JEESyujgFs5_zXCw",
+    "source_sha256": "ef0353c774293b4ec84824164a7d3bced3be09831143a00cd33b4ed614c6fb4b",
+    "target_digest": "4a5a20405e5f4184a686aee2166c4596529efa5c7e60d02b216d7e9943455f97"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Krassimir T. Atanassov"
+    ],
+    "locator": "pp. 23–24, proof of (1), prime equality and strict composite cases",
+    "path": "README.md",
+    "prior_credit": "The prime equality and the strict composite branches occur in the proof of Atanassov’s Theorem (1), pp. 23–24. The iff formulation collects these cases. The consecutive primes 2 and 3 are checked directly.",
+    "revision": "2e9bd2c0ec2817066bb7decd281fbbbdf08a3461",
+    "sha256": "ef0353c774293b4ec84824164a7d3bced3be09831143a00cd33b4ed614c6fb4b"
+  },
+  "source_digest": "ef0353c774293b4ec84824164a7d3bced3be09831143a00cd33b4ed614c6fb4b",
+  "sources": {
+    "README.md": {
+      "sha256": "ef0353c774293b4ec84824164a7d3bced3be09831143a00cd33b4ed614c6fb4b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n →\n  let a : ℝ := Nat.totient n\n  let b : ℝ := (n.primeFactors.prod (fun p => p ^ (n.factorization p - 1) * (p + 1)) : ℕ)\n  let c : ℝ := ArithmeticFunction.sigma 1 n\n  let N : ℝ := n\n  (a * b * c = N ^ 3 + N ^ 2 - N - 1) ↔ n.Prime\n)\n",
+    "state": "preparing",
+    "target_digest": "4a5a20405e5f4184a686aee2166c4596529efa5c7e60d02b216d7e9943455f97"
+  },
+  "target_id": "proposition"
+}
